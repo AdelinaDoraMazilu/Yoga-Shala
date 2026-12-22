@@ -263,8 +263,8 @@ p.lede{font-size:1.06rem;max-width:62ch;color:var(--ink-soft);}
 }
 .class{display:flex;justify-content:space-between;gap:.8rem;padding:.42rem 0;font-size:.92rem;}
 .class .t{color:var(--plum);font-weight:700;white-space:nowrap;}
-.class .n{color:var(--ink-soft);text-align:right;}
-.class.special .n{color:var(--brass);font-weight:700;}
+.class .n{color:var(--ink-soft);text-align:right;font-weight:700;}
+.class.special .n{color:var(--brass);}
 .rest{font-family:var(--font-script);font-size:1.25rem;color:var(--plum-soft);}
 .sched-note{margin-top:1.6rem;font-size:.88rem;color:var(--ink-soft);}
 
