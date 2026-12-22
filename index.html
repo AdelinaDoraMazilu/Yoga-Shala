@@ -65,25 +65,13 @@
   </button>
 </header>
 
-<!-- ==================== JOURNEY (thread spans the whole main) ==================== -->
-<main class="journey" id="journey">
-  <div class="thread-wrap" aria-hidden="true">
-    <svg id="threadSvg" viewBox="0 0 100 1000" preserveAspectRatio="none">
-      <path class="thread-base" id="threadBase"
-        d="M50 0 C 50 30, 88 55, 88 95 C 88 135, 12 160, 12 205 C 12 250, 88 275, 88 320 C 88 365, 12 390, 12 435 C 12 480, 88 505, 88 550 C 88 595, 12 620, 12 665 C 12 710, 88 735, 88 780 C 88 825, 12 850, 12 895 C 12 940, 50 960, 50 1000"/>
-      <path class="thread-draw" id="threadDraw" pathLength="1"
-        d="M50 0 C 50 30, 88 55, 88 95 C 88 135, 12 160, 12 205 C 12 250, 88 275, 88 320 C 88 365, 12 390, 12 435 C 12 480, 88 505, 88 550 C 88 595, 12 620, 12 665 C 12 710, 88 735, 88 780 C 88 825, 12 850, 12 895 C 12 940, 50 960, 50 1000"/>
-    </svg>
-  </div>
-  <div class="traveler" id="traveler" aria-hidden="true">
-    <img src="assets/logo-white.png" alt="">
-  </div>
-
+<!-- ==================== MAIN ==================== -->
+<main>
   <!-- ==================== ABOUT ==================== -->
   <section class="section-pad" id="about">
     <div class="wrap">
       <div class="about-grid">
-        <div class="reveal">
+        <div>
           <div class="eyebrow">The shala</div>
           <div class="script-lead">A paradise doesn't have to be far away.</div>
           <h2>A yoga home, not just a studio</h2>
@@ -99,19 +87,19 @@
             move, Yin to soften, and sound to let go completely.
           </p>
         </div>
-        <div class="about-visual reveal" aria-hidden="true">
+        <div class="about-visual" aria-hidden="true">
           <img class="inner-logo" src="assets/logo.png" alt="Yoga Shala Shangri La logo on a woven mat arch">
           <div class="arch-label">the paradise within</div>
         </div>
       </div>
 
       <div class="why-cards">
-        <div class="why-card reveal">
+        <div class="why-card">
           <img class="glyph" src="assets/logo.png" alt="">
           <h3>Small circles, real attention</h3>
           <p>Intimate groups mean the teacher actually sees you — alignment, breath, mood. Adjustments are personal, never one-size-fits-all.</p>
         </div>
-        <div class="why-card reveal" style="transition-delay:.12s">
+        <div class="why-card">
           <svg class="glyph" viewBox="0 0 100 100" style="color:var(--brass)">
             <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="6"/>
             <circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="5"/>
@@ -120,7 +108,7 @@
           <h3>Every body, every level</h3>
           <p>Absolute beginners are the shala's favourite guests. Props, patience and playful variations make each posture yours.</p>
         </div>
-        <div class="why-card reveal" style="transition-delay:.24s">
+        <div class="why-card">
           <svg class="glyph" viewBox="0 0 100 100" style="color:var(--brass)">
             <ellipse cx="50" cy="62" rx="30" ry="16" fill="none" stroke="currentColor" stroke-width="6"/>
             <path d="M20 62 Q50 40 80 62" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
@@ -148,7 +136,7 @@
 
       <div class="gong-stage">
         <div>
-          <div class="gong-holder reveal">
+          <div class="gong-holder">
             <svg class="gong-svg" id="gong" viewBox="0 0 300 300" role="button" tabindex="0" aria-label="Strike the gong">
               <!-- wooden frame -->
               <rect x="38" y="24" width="10" height="240" rx="4" fill="#8A6238"/>
@@ -176,7 +164,7 @@
           </div>
           <div class="gong-hint">tap the gong — go on, it rings ✨</div>
         </div>
-        <div class="reveal">
+        <div>
           <h3 style="font-size:1.4rem;color:var(--brass-light);margin-bottom:.8rem;">What a sound journey feels like</h3>
           <p class="lede">
             You arrive, you lie down, you do absolutely nothing — and that is the whole practice.
@@ -192,7 +180,7 @@
       </div>
 
       <!-- bowls -->
-      <div class="reveal" style="margin-top:3.5rem;text-align:center;">
+      <div style="margin-top:3.5rem;text-align:center;">
         <div class="script-lead">…or play the bowls yourself</div>
         <div class="bowls-row" id="bowlsRow"></div>
         <button class="btn btn-ghost bath-btn" id="bathBtn">▶ one-minute mini sound bath</button>
@@ -202,7 +190,7 @@
 
   <!-- ==================== BREATH INTERLUDE ==================== -->
   <section class="breath section-pad" id="breathe">
-    <div class="wrap reveal">
+    <div class="wrap">
       <div class="eyebrow" style="justify-content:center;">An invitation</div>
       <h2>Take one breath with us</h2>
       <p class="lede" style="margin:0 auto;">Press the circle. Inhale as it blooms, exhale as it settles. That's it — you've already begun practising.</p>
@@ -218,30 +206,30 @@
       <div class="script-lead">Come as you are. Leave a little lighter.</div>
       <h2>Class schedule</h2>
       <div class="sched-grid">
-        <div class="day-card reveal"><h3>Monday</h3>
+        <div class="day-card"><h3>Monday</h3>
           <div class="class"><span class="t">18:00</span><span class="n">Hatha — grounding</span></div>
           <div class="class"><span class="t">19:30</span><span class="n">Beginners' course</span></div>
         </div>
-        <div class="day-card reveal" style="transition-delay:.06s"><h3>Tuesday</h3>
+        <div class="day-card"><h3>Tuesday</h3>
           <div class="class"><span class="t">07:30</span><span class="n">Sunrise Vinyasa</span></div>
           <div class="class"><span class="t">19:00</span><span class="n">Yin &amp; stillness</span></div>
         </div>
-        <div class="day-card reveal" style="transition-delay:.12s"><h3>Wednesday</h3>
+        <div class="day-card"><h3>Wednesday</h3>
           <div class="class"><span class="t">18:00</span><span class="n">Hatha flow</span></div>
           <div class="class special"><span class="t">19:45</span><span class="n">✦ Gong bath</span></div>
         </div>
-        <div class="day-card reveal" style="transition-delay:.18s"><h3>Thursday</h3>
+        <div class="day-card"><h3>Thursday</h3>
           <div class="class"><span class="t">07:30</span><span class="n">Sunrise Vinyasa</span></div>
           <div class="class"><span class="t">18:30</span><span class="n">Hatha — all levels</span></div>
         </div>
-        <div class="day-card reveal" style="transition-delay:.24s"><h3>Friday</h3>
+        <div class="day-card"><h3>Friday</h3>
           <div class="class special"><span class="t">18:30</span><span class="n">✦ Restorative + Peter Hess® bowls</span></div>
         </div>
-        <div class="day-card reveal" style="transition-delay:.3s"><h3>Saturday</h3>
+        <div class="day-card"><h3>Saturday</h3>
           <div class="class"><span class="t">09:30</span><span class="n">Slow morning flow</span></div>
           <div class="class special"><span class="t">11:15</span><span class="n">✦ Monthly sound journey</span></div>
         </div>
-        <div class="day-card reveal" style="transition-delay:.36s"><h3>Sunday</h3>
+        <div class="day-card"><h3>Sunday</h3>
           <div class="class"><span class="rest">rest — the seventh posture 🤍</span></div>
         </div>
       </div>
@@ -255,7 +243,7 @@
       <div class="eyebrow">Find your way home</div>
       <h2>Visit the shala</h2>
       <div class="visit-grid">
-        <div class="visit-card reveal">
+        <div class="visit-card">
           <div class="line">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--brass-light)" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
             <div><strong>Yoga Shala Shangri La</strong><br>Str. Exemplu nr. 12<br>300001 Timișoara, Romania</div>
@@ -269,7 +257,7 @@
             <div>Free street parking nearby;<br>bicycle racks at the entrance.</div>
           </div>
         </div>
-        <div class="map-frame reveal">
+        <div class="map-frame">
           <iframe title="Map to Yoga Shala Shangri La"
             src="https://www.google.com/maps?q=Timisoara%2C%20Romania&z=14&output=embed"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -286,17 +274,17 @@
       <h2>Contact</h2>
       <p class="lede" style="margin:0 auto;">Questions about classes, private sessions, or booking a sound journey for your group? Reach out — you'll always get a human, never a robot.</p>
       <div class="contact-grid">
-        <a class="contact-card reveal" href="mailto:hello@yogashala-shangrila.ro">
+        <a class="contact-card" href="mailto:hello@yogashala-shangrila.ro">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
           <div class="label">Email</div>
           <div class="value">yogashala.shangrila@gmail.com</div>
         </a>
-        <a class="contact-card reveal" style="transition-delay:.1s" href="tel:+40712345678">
+        <a class="contact-card" href="tel:+40712345678">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
           <div class="label">Phone / WhatsApp</div>
           <div class="value">+40 743 011 787</div>
         </a>
-        <a class="contact-card reveal" style="transition-delay:.2s" href="https://instagram.com" target="_blank" rel="noopener">
+        <a class="contact-card" href="https://instagram.com" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="var(--plum)"/></svg>
           <div class="label">Instagram</div>
           <div class="value">@yogashala.shangrila</div>

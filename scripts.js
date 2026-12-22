@@ -1,13 +1,11 @@
 /* ============================================================
    YOGA SHALA SHANGRI LA — scripts.js
-   Purple trail scrolling, gong & Peter Hess bowl synthesis,
+   Gong & Peter Hess bowl synthesis,
    breath circle, floating next-breath button.
    ============================================================ */
 /* ============================================================
    Yoga Shala Shangri La — interactions
    ============================================================ */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /* ---------- Nav ---------- */
 const nav = document.getElementById('nav');
 const navToggle = document.getElementById('navToggle');
@@ -29,34 +27,6 @@ for (let i = 0; i < 26; i++) {
   stars.appendChild(s);
 }
 
-/* ---------- Reveal on scroll ---------- */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-/* ---------- Golden thread + traveler ---------- */
-const journey = document.getElementById('journey');
-const threadDraw = document.getElementById('threadDraw');
-const traveler = document.getElementById('traveler');
-const threadLen = threadDraw.getTotalLength();
-
-function updateThread() {
-  const rect = journey.getBoundingClientRect();
-  const vh = window.innerHeight;
-  // progress of viewport-center through the journey block
-  let p = (vh * 0.55 - rect.top) / rect.height;
-  p = Math.max(0, Math.min(1, p));
-  threadDraw.style.strokeDashoffset = 1 - p;
-  if (!reduceMotion) {
-    const pt = threadDraw.getPointAtLength(p * threadLen);
-    // viewBox is 100 x 1000, preserveAspectRatio=none → linear map
-    traveler.style.left = (pt.x / 100 * rect.width) + 'px';
-    traveler.style.top = (pt.y / 1000 * rect.height) + 'px';
-    traveler.classList.toggle('on', p > 0.005 && p < 0.995);
-  }
-}
-
 /* ---------- Floating next-breath button ---------- */
 const nextBreath = document.getElementById('nextBreath');
 const ringFg = document.getElementById('ringFg');
@@ -67,9 +37,7 @@ function scrollProgress() {
   return max > 0 ? window.scrollY / max : 0;
 }
 function updateRing() {
-  const p = scrollProgress();
-  ringFg.style.strokeDashoffset = 1 - p;
-  nextBreath.classList.toggle('flip', p > 0.98);
+  ringFg.style.strokeDashoffset = 1 - scrollProgress();
 }
 function docTop(el) { return el.getBoundingClientRect().top + window.scrollY; }
 nextBreath.addEventListener('click', () => {
@@ -92,7 +60,6 @@ function onScroll() {
   ticking = true;
   requestAnimationFrame(() => {
     nav.classList.toggle('scrolled', window.scrollY > 40);
-    updateThread();
     updateRing();
     ticking = false;
   });

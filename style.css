@@ -127,36 +127,6 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;}
 }
 @keyframes drawloop{0%{stroke-dashoffset:1}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
 
-/* ---------- The purple trail (signature) ----------
-   A thick plum line, exactly as wide as the traveler circle,
-   painted onto the page as the logo-circle glides down it.  */
-:root{--trail:52px;}
-.journey{position:relative;}
-.thread-wrap{position:absolute;inset:0;z-index:0;pointer-events:none;}
-.thread-wrap svg{width:100%;height:100%;overflow:visible;}
-.thread-base{
-  fill:none;stroke:rgba(123,33,89,.07);
-  stroke-width:var(--trail);vector-effect:non-scaling-stroke;
-  stroke-linecap:round;
-}
-.thread-draw{
-  fill:none;stroke:var(--plum);
-  stroke-width:var(--trail);vector-effect:non-scaling-stroke;
-  stroke-linecap:round;
-  stroke-dasharray:1;stroke-dashoffset:1;
-}
-.traveler{
-  position:absolute;width:var(--trail);height:var(--trail);
-  margin:calc(var(--trail) / -2) 0 0 calc(var(--trail) / -2);
-  z-index:1;pointer-events:none;opacity:0;transition:opacity .5s;
-  border-radius:50%;
-  background:radial-gradient(circle at 32% 28%, var(--plum-soft), var(--plum) 70%);
-  box-shadow:0 6px 18px rgba(56,16,46,.4), inset 0 0 0 2px rgba(255,255,255,.14);
-  display:flex;align-items:center;justify-content:center;
-}
-.traveler.on{opacity:1;}
-.traveler img{width:66%;height:auto;animation:breathe 5s var(--ease-breath) infinite;}
-
 /* ---------- Sections ---------- */
 section{position:relative;z-index:1;}
 .wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem;}
@@ -172,10 +142,6 @@ h2{font-size:clamp(1.9rem,4.2vw,2.9rem);color:var(--plum);margin-bottom:1.1rem;}
 .dark .script-lead{color:var(--brass-light);}
 p.lede{font-size:1.06rem;max-width:62ch;color:var(--ink-soft);}
 .dark p.lede{color:rgba(251,245,233,.78);}
-
-/* reveal on scroll */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease-breath),transform .9s var(--ease-breath);}
-.reveal.in{opacity:1;transform:none;}
 
 /* ---------- About / why join ---------- */
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;}
@@ -353,8 +319,7 @@ footer small{display:block;margin-top:1.6rem;font-size:.75rem;letter-spacing:.08
 .next-breath .ring circle{fill:none;stroke-width:3;}
 .next-breath .ring .bg{stroke:rgba(123,33,89,.15);}
 .next-breath .ring .fg{stroke:var(--brass);stroke-linecap:round;}
-.next-breath .mini{width:28px;height:auto;transition:transform .4s var(--ease-breath);}
-.next-breath.flip .mini{transform:rotate(180deg);}
+.next-breath .mini{width:28px;height:auto;}
 .next-breath .tip{
   position:absolute;right:74px;top:50%;transform:translateY(-50%);
   background:var(--aubergine);color:var(--cream);font-size:.72rem;letter-spacing:.1em;
@@ -363,9 +328,6 @@ footer small{display:block;margin-top:1.6rem;font-size:.75rem;letter-spacing:.08
 .next-breath:hover .tip{opacity:1;}
 
 /* ---------- Responsive ---------- */
-@media(max-width:1100px){
-  :root{--trail:40px;}
-}
 @media(max-width:920px){
   .about-grid,.gong-stage,.visit-grid{grid-template-columns:1fr;}
   .why-cards,.contact-grid{grid-template-columns:1fr 1fr;}
@@ -381,12 +343,9 @@ footer small{display:block;margin-top:1.6rem;font-size:.75rem;letter-spacing:.08
   .nav-links a{color:var(--cream)!important;font-size:1rem;}
   .nav-toggle{display:block;z-index:80;position:relative;}
   .why-cards,.contact-grid{grid-template-columns:1fr;}
-  .thread-wrap{display:none;}
-  .traveler{display:none;}
   .section-pad{padding:4.5rem 0;}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
   html{scroll-behavior:auto;}
-  .traveler,.thread-wrap{display:none;}
 }
