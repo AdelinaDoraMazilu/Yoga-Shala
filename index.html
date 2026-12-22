@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <!-- ============================================================
   YOGA SHALA SHANGRI LA
-  Files: index.html + style.css + scripts.js + assets/logo*.png
+  Files: index.html + style.css + scripts.js + translations.js + assets/logo*.png
+
+  🌍 TWO LANGUAGES: the English texts are in this file, the Romanian ones are
+  in translations.js. When you change a text here, change the line with the
+  same data-i18n label there too.
 
   ✏️  QUICK EDITS (search in this file):
   1. ADDRESS  → search "Str. Daliei"       (in the "Visit the shala" card)
@@ -19,8 +23,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Yoga Shala Shangri La — Welcome home, to the paradise within</title>
-<meta name="description" content="Yoga Shala Shangri La — a warm yoga home in Timișoara. Hatha, Vinyasa, Yin, gong baths and Peter Hess singing bowl journeys." />
+<title data-i18n="meta.title">Yoga Shala Shangri La — Welcome home, to the paradise within</title>
+<meta name="description" data-i18n-content="meta.description" content="Yoga Shala Shangri La — a warm yoga home in Timișoara. Hatha, Vinyasa, Yin, gong baths and Peter Hess singing bowl journeys." />
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,20 +34,30 @@
 <body>
 <!-- ==================== NAV ==================== -->
 <nav class="nav" id="nav">
-  <a class="nav-brand" href="#top" aria-label="Yoga Shala Shangri La — home">
+  <a class="nav-brand" href="#top" data-i18n-aria-label="nav.home" aria-label="Yoga Shala Shangri La — home">
     <img src="assets/logo.png" alt="" aria-hidden="true">
     <span class="word">Yoga Shala <em style="font-family:var(--font-script);font-style:normal;color:var(--brass);">Shangri&nbsp;La</em></span>
   </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+  <button class="nav-toggle" id="navToggle" data-i18n-aria-label="nav.menu" aria-label="Open menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#sound">Sound temple</a></li>
-    <li><a href="#schedule">Schedule</a></li>
-    <li><a href="#visit">Find us</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about" data-i18n="nav.about">About</a></li>
+    <li><a href="#sound" data-i18n="nav.sound">Sound temple</a></li>
+    <li><a href="#schedule" data-i18n="nav.schedule">Schedule</a></li>
+    <li><a href="#visit" data-i18n="nav.visit">Find us</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
   </ul>
+  <div class="lang-switch" role="group" aria-label="Limba / Language">
+    <button type="button" data-lang="ro" lang="ro" aria-label="Română" aria-pressed="false">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#002B7F" d="M0 0h10v20H0z"/><path fill="#FCD116" d="M10 0h10v20H10z"/><path fill="#CE1126" d="M20 0h10v20H20z"/></svg>
+      <span>RO</span>
+    </button>
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#C8102E" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.600" d="M15 0v20M0 10h30"/><path stroke="#C8102E" stroke-width="4" d="M15 0v20M0 10h30"/></svg>
+      <span>EN</span>
+    </button>
+  </div>
 </nav>
 
 <!-- ==================== HERO ==================== -->
@@ -52,16 +66,16 @@
   <img class="hero-logo breathe-img" src="assets/logo-white.png" alt="Yoga Shala Shangri La logo" style="filter:drop-shadow(0 12px 40px rgba(0,0,0,.35));animation:breathe 7s var(--ease-breath) infinite;">
   <h1>Yoga Shala</h1>
   <div class="sub script">Shangri La</div>
-  <p class="tagline">Welcome home… to the paradise within. A small, warm shala where breath, movement and sound meet.</p>
+  <p class="tagline" data-i18n="hero.tagline">Welcome home… to the paradise within. A small, warm shala where breath, movement and sound meet.</p>
   <div class="hero-cta">
-    <a class="btn btn-brass" href="#schedule">See the schedule</a>
-    <a class="btn btn-ghost" href="#sound">Ring the gong</a>
+    <a class="btn btn-brass" href="#schedule" data-i18n="hero.schedule">See the schedule</a>
+    <a class="btn btn-ghost" href="#sound" data-i18n="hero.gong">Ring the gong</a>
   </div>
-  <button class="scroll-cue" id="scrollCue" aria-label="Scroll down">
+  <button class="scroll-cue" id="scrollCue" data-i18n-aria-label="hero.scrollLabel" aria-label="Scroll down">
     <svg viewBox="0 0 56 30" aria-hidden="true">
       <path pathLength="1" d="M28 15 C22 6, 8 6, 6 15 C4 24, 18 26, 28 15 C38 4, 52 6, 50 15 C48 24, 34 24, 28 15"/>
     </svg>
-    breathe in · scroll down
+    <span data-i18n="hero.scroll">breathe in · scroll down</span>
   </button>
 </header>
 
@@ -72,16 +86,16 @@
     <div class="wrap">
       <div class="about-grid">
         <div>
-          <div class="eyebrow">The shala</div>
-          <div class="script-lead">A paradise doesn't have to be far away.</div>
-          <h2>A yoga home, not just a studio</h2>
-          <p class="lede">
+          <div class="eyebrow" data-i18n="about.eyebrow">The shala</div>
+          <div class="script-lead" data-i18n="about.lead">A paradise doesn't have to be far away.</div>
+          <h2 data-i18n="about.title">A yoga home, not just a studio</h2>
+          <p class="lede" data-i18n="about.p1">
             Yoga Shala Shangri La is a light-filled practice room with straw mats underfoot,
             cream walls, and a great gong watching over the space. Here, yoga is not a
             performance — it is a homecoming. Classes are small and personal, taught with
             care for where <em>you</em> are today: your breath, your body, your season of life.
           </p>
-          <p class="lede" style="margin-top:1rem;">
+          <p class="lede" style="margin-top:1rem;" data-i18n="about.p2">
             Whether you arrive stiff from a desk, restless from a busy mind, or simply
             curious, you'll find a practice that meets you gently — Hatha and Vinyasa to
             move, Yin to soften, and sound to let go completely.
@@ -89,15 +103,15 @@
         </div>
         <div class="about-visual" aria-hidden="true">
           <img class="inner-logo" src="assets/logo.png" alt="Yoga Shala Shangri La logo on a woven mat arch">
-          <div class="arch-label">the paradise within</div>
+          <div class="arch-label" data-i18n="about.arch">the paradise within</div>
         </div>
       </div>
 
       <div class="why-cards">
         <div class="why-card">
           <img class="glyph" src="assets/logo.png" alt="">
-          <h3>Small circles, real attention</h3>
-          <p>Intimate groups mean the teacher actually sees you — alignment, breath, mood. Adjustments are personal, never one-size-fits-all.</p>
+          <h3 data-i18n="why.1.title">Small circles, real attention</h3>
+          <p data-i18n="why.1.text">Intimate groups mean the teacher actually sees you — alignment, breath, mood. Adjustments are personal, never one-size-fits-all.</p>
         </div>
         <div class="why-card">
           <svg class="glyph" viewBox="0 0 100 100" style="color:var(--brass)">
@@ -105,8 +119,8 @@
             <circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="5"/>
             <circle cx="50" cy="50" r="3.5" fill="currentColor"/>
           </svg>
-          <h3>Every body, every level</h3>
-          <p>Absolute beginners are the shala's favourite guests. Props, patience and playful variations make each posture yours.</p>
+          <h3 data-i18n="why.2.title">Every body, every level</h3>
+          <p data-i18n="why.2.text">Absolute beginners are the shala's favourite guests. Props, patience and playful variations make each posture yours.</p>
         </div>
         <div class="why-card">
           <svg class="glyph" viewBox="0 0 100 100" style="color:var(--brass)">
@@ -114,8 +128,8 @@
             <path d="M20 62 Q50 40 80 62" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
             <path d="M30 30 q4 -8 8 0 M46 24 q4 -8 8 0 M62 30 q4 -8 8 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
           </svg>
-          <h3>Sound as medicine</h3>
-          <p>Gong baths and Peter Hess® singing bowls carry the nervous system into deep rest — the kind of stillness sleep sometimes forgets.</p>
+          <h3 data-i18n="why.3.title">Sound as medicine</h3>
+          <p data-i18n="why.3.text">Gong baths and Peter Hess® singing bowls carry the nervous system into deep rest — the kind of stillness sleep sometimes forgets.</p>
         </div>
       </div>
     </div>
@@ -124,10 +138,10 @@
   <!-- ==================== SOUND TEMPLE ==================== -->
   <section class="dark section-pad" id="sound">
     <div class="wrap">
-      <div class="eyebrow" style="color:var(--brass-light)">The sound temple</div>
-      <div class="script-lead">Close your eyes. Now listen with your whole body.</div>
-      <h2>The gong &amp; the Peter Hess® bowls</h2>
-      <p class="lede">
+      <div class="eyebrow" style="color:var(--brass-light)" data-i18n="sound.eyebrow">The sound temple</div>
+      <div class="script-lead" data-i18n="sound.lead">Close your eyes. Now listen with your whole body.</div>
+      <h2 data-i18n="sound.title">The gong &amp; the Peter Hess® bowls</h2>
+      <p class="lede" data-i18n="sound.p1">
         At the heart of the shala hangs a great gong. During a gong bath you simply lie down,
         wrapped in a blanket, while waves of overtones wash through the room — thought quiets,
         breath deepens, the body remembers how to rest. Alongside it live the Peter Hess®
@@ -137,7 +151,7 @@
       <div class="gong-stage">
         <div>
           <div class="gong-holder">
-            <svg class="gong-svg" id="gong" viewBox="0 0 300 300" role="button" tabindex="0" aria-label="Strike the gong">
+            <svg class="gong-svg" id="gong" viewBox="0 0 300 300" role="button" tabindex="0" data-i18n-aria-label="sound.gongLabel" aria-label="Strike the gong">
               <!-- wooden frame -->
               <rect x="38" y="24" width="10" height="240" rx="4" fill="#8A6238"/>
               <rect x="252" y="24" width="10" height="240" rx="4" fill="#8A6238"/>
@@ -162,17 +176,17 @@
               </g>
             </svg>
           </div>
-          <div class="gong-hint">tap the gong — go on, it rings ✨</div>
+          <div class="gong-hint" data-i18n="sound.gongHint">tap the gong — go on, it rings ✨</div>
         </div>
         <div>
-          <h3 style="font-size:1.4rem;color:var(--brass-light);margin-bottom:.8rem;">What a sound journey feels like</h3>
-          <p class="lede">
+          <h3 style="font-size:1.4rem;color:var(--brass-light);margin-bottom:.8rem;" data-i18n="sound.journeyTitle">What a sound journey feels like</h3>
+          <p class="lede" data-i18n="sound.journey1">
             You arrive, you lie down, you do absolutely nothing — and that is the whole practice.
             The gong builds slow tides of sound; the bowls are placed on and around the body,
             their vibration felt as much as heard. Most people describe the hour after as
             “the deepest rest I've had in years.”
           </p>
-          <p class="lede" style="margin-top:1rem;">
+          <p class="lede" style="margin-top:1rem;" data-i18n="sound.journey2">
             Sound journeys happen every month — find them marked in gold on the schedule below.
             No experience needed. Blankets provided. Snoring forgiven.
           </p>
@@ -181,9 +195,9 @@
 
       <!-- bowls -->
       <div style="margin-top:3.5rem;text-align:center;">
-        <div class="script-lead">…or play the bowls yourself</div>
+        <div class="script-lead" data-i18n="sound.bowlsLead">…or play the bowls yourself</div>
         <div class="bowls-row" id="bowlsRow"></div>
-        <button class="btn btn-ghost bath-btn" id="bathBtn">▶ one-minute mini sound bath</button>
+        <button class="btn btn-ghost bath-btn" id="bathBtn" data-i18n="bath.start">▶ one-minute mini sound bath</button>
       </div>
     </div>
   </section>
@@ -191,43 +205,43 @@
   <!-- ==================== BREATH INTERLUDE ==================== -->
   <section class="breath section-pad" id="breathe">
     <div class="wrap">
-      <div class="eyebrow" style="justify-content:center;">An invitation</div>
-      <h2>Take one breath with us</h2>
-      <p class="lede" style="margin:0 auto;">Press the circle. Inhale as it blooms, exhale as it settles. That's it — you've already begun practising.</p>
-      <button class="breath-circle" id="breathCircle">begin</button>
-      <div class="breath-note" id="breathNote">one conscious breath can change the whole day</div>
+      <div class="eyebrow" style="justify-content:center;" data-i18n="breath.eyebrow">An invitation</div>
+      <h2 data-i18n="breath.title">Take one breath with us</h2>
+      <p class="lede" style="margin:0 auto;" data-i18n="breath.text">Press the circle. Inhale as it blooms, exhale as it settles. That's it — you've already begun practising.</p>
+      <button class="breath-circle" id="breathCircle" data-i18n="breath.begin">begin</button>
+      <div class="breath-note" id="breathNote" data-i18n="breath.note">one conscious breath can change the whole day</div>
     </div>
   </section>
 
   <!-- ==================== SCHEDULE ==================== -->
   <section class="section-pad" id="schedule">
     <div class="wrap">
-      <div class="eyebrow">Weekly rhythm</div>
-      <div class="script-lead">Come as you are. Leave a little lighter.</div>
-      <h2>Class schedule</h2>
+      <div class="eyebrow" data-i18n="sched.eyebrow">Weekly rhythm</div>
+      <div class="script-lead" data-i18n="sched.lead">Come as you are. Leave a little lighter.</div>
+      <h2 data-i18n="sched.title">Class schedule</h2>
       <div class="sched-grid">
-        <div class="day-card"><h3>Tuesday</h3>
-          <div class="class"><span class="t">19:00</span><span class="n">Slow Hatha Yoga + Sound Journey</span></div>
+        <div class="day-card"><h3 data-i18n="day.tue">Tuesday</h3>
+          <div class="class"><span class="t">19:00</span><span class="n" data-i18n="class.hathaSound">Slow Hatha Yoga + Sound Journey</span></div>
         </div>
-        <div class="day-card"><h3>Wednesday</h3>
-          <div class="class"><span class="t">19:00</span><span class="n">Slow Hatha Yoga (Online)</span></div>
+        <div class="day-card"><h3 data-i18n="day.wed">Wednesday</h3>
+          <div class="class"><span class="t">19:00</span><span class="n" data-i18n="class.hathaOnline">Slow Hatha Yoga (Online)</span></div>
         </div>
-        <div class="day-card"><h3>Thursday</h3>
-          <div class="class"><span class="t">19:00</span><span class="n">Slow Hatha Yoga + Sound Journey</span></div>
+        <div class="day-card"><h3 data-i18n="day.thu">Thursday</h3>
+          <div class="class"><span class="t">19:00</span><span class="n" data-i18n="class.hathaSound">Slow Hatha Yoga + Sound Journey</span></div>
         </div>
-        <div class="day-card"><h3>Saturday</h3>
-          <div class="class special"><span class="t">19:30</span><span class="n">✦ Monthly Sound Bath (Gong + Peter Hess® Bowls)</span></div>
+        <div class="day-card"><h3 data-i18n="day.sat">Saturday</h3>
+          <div class="class special"><span class="t">19:30</span><span class="n" data-i18n="class.soundBath">✦ Monthly Sound Bath (Gong + Peter Hess® Bowls)</span></div>
         </div>
       </div>
-      <p class="sched-note">Booking recommended, spaces are cosy. Please arrive 10 minutes early for your first visit.</p>
+      <p class="sched-note" data-i18n="sched.note">Booking recommended, spaces are cosy. Please arrive 10 minutes early for your first visit.</p>
     </div>
   </section>
 
   <!-- ==================== VISIT ==================== -->
   <section class="section-pad" id="visit" style="background:var(--sand);">
     <div class="wrap">
-      <div class="eyebrow">Find your way home</div>
-      <h2>Visit the shala</h2>
+      <div class="eyebrow" data-i18n="visit.eyebrow">Find your way home</div>
+      <h2 data-i18n="visit.title">Visit the shala</h2>
       <div class="visit-grid">
         <div class="visit-card">
           <div class="line">
@@ -236,15 +250,15 @@
           </div>
           <div class="line">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--brass-light)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div>Doors open 15 minutes before class.<br>Yoga mats &amp; props provided.</div>
+            <div data-i18n="visit.doors">Doors open 15 minutes before class.<br>Yoga mats &amp; props provided.</div>
           </div>
           <div class="line">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--brass-light)" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
-            <div>Free private parking;<br>bicycle racks at the entrance.</div>
+            <div data-i18n="visit.parking">Free private parking;<br>bicycle racks at the entrance.</div>
           </div>
         </div>
         <div class="map-frame">
-          <iframe title="Map to Yoga Shala Shangri La"
+          <iframe data-i18n-title="visit.map" title="Map to Yoga Shala Shangri La"
             src="https://www.google.com/maps?q=YogaShala+Shangri+La%2C+Str.+Daliei+7%2C+307288+Rudicica&z=14&output=embed"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
@@ -255,10 +269,10 @@
   <!-- ==================== CONTACT ==================== -->
   <section class="section-pad" id="contact">
     <div class="wrap" style="text-align:center;">
-      <div class="eyebrow" style="justify-content:center;">Say hello</div>
-      <div class="script-lead">The kettle is on. The mat is waiting.</div>
-      <h2>Contact</h2>
-      <p class="lede" style="margin:0 auto;max-width:none;">Questions about classes, private sessions, or booking a sound journey for yourself?<br>Reach out — you'll always get a human, never a robot.</p>
+      <div class="eyebrow" style="justify-content:center;" data-i18n="contact.eyebrow">Say hello</div>
+      <div class="script-lead" data-i18n="contact.lead">The kettle is on. The mat is waiting.</div>
+      <h2 data-i18n="contact.title">Contact</h2>
+      <p class="lede" style="margin:0 auto;max-width:none;" data-i18n="contact.text">Questions about classes, private sessions, or booking a sound journey for yourself?<br>Reach out — you'll always get a human, never a robot.</p>
       <div class="contact-grid">
         <a class="contact-card" href="mailto:yogashala.shangrila@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -267,7 +281,7 @@
         </a>
         <a class="contact-card" href="tel:+40743011787">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-          <div class="label">Phone / WhatsApp</div>
+          <div class="label" data-i18n="contact.phone">Phone / WhatsApp</div>
           <div class="value">+40 743 011 787</div>
         </a>
         <a class="contact-card" href="https://www.instagram.com/yogashala.shangrila" target="_blank" rel="noopener">
@@ -293,20 +307,21 @@
 <!-- ==================== FOOTER ==================== -->
 <footer>
   <img class="f-logo" src="assets/logo-white.png" alt="">
-  <div class="f-script">Welcome home… to the paradise within ♡</div>
-  <small>© 2026 Yoga Shala Shangri La · Timișoara · all bodies, all breaths welcome</small>
+  <div class="f-script" data-i18n="footer.script">Welcome home… to the paradise within ♡</div>
+  <small data-i18n="footer.small">© 2026 Yoga Shala Shangri La · Timișoara · all bodies, all breaths welcome</small>
 </footer>
 
 <!-- ==================== FLOATING NEXT-BREATH ==================== -->
-<button class="next-breath" id="nextBreath" aria-label="Float to the next section">
+<button class="next-breath" id="nextBreath" data-i18n-aria-label="next.tip" aria-label="Float to the next section">
   <svg class="ring" viewBox="0 0 62 62" aria-hidden="true">
     <circle class="bg" cx="31" cy="31" r="28"/>
     <circle class="fg" id="ringFg" cx="31" cy="31" r="28" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
   </svg>
   <img class="mini" src="assets/logo.png" alt="" aria-hidden="true">
-  <span class="tip">float to the next section</span>
+  <span class="tip" data-i18n="next.tip">float to the next section</span>
 </button>
 
+<script src="translations.js"></script>
 <script src="scripts.js"></script>
 </body>
 </html>

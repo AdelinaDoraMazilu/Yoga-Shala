@@ -6,6 +6,41 @@
 /* ============================================================
    Yoga Shala Shangri La — interactions
    ============================================================ */
+/* ---------- Language (texts live in index.html + translations.js) ---------- */
+const I18N_ATTRS = ['content', 'aria-label', 'title'];   // data-i18n-<attr>="key"
+const langButtons = document.querySelectorAll('.lang-switch button');
+let lang = 'en';
+
+// index.html is the source of the English texts: remember them before translating
+document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
+I18N_ATTRS.forEach(attr => document.querySelectorAll(`[data-i18n-${attr}]`).forEach(el => {
+  EN[el.getAttribute(`data-i18n-${attr}`)] = el.getAttribute(attr);
+}));
+
+function tr(key) { return (lang === 'ro' && RO[key]) || EN[key] || ''; }
+function setText(el, key) { el.dataset.i18n = key; el.innerHTML = tr(key); }
+
+function applyLanguage(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = tr(el.dataset.i18n); });
+  I18N_ATTRS.forEach(attr => document.querySelectorAll(`[data-i18n-${attr}]`).forEach(el => {
+    el.setAttribute(attr, tr(el.getAttribute(`data-i18n-${attr}`)));
+  }));
+  langButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+}
+
+langButtons.forEach(b => b.addEventListener('click', () => {
+  applyLanguage(b.dataset.lang);
+  try { localStorage.setItem('lang', lang); } catch (e) { /* private mode: just don't remember */ }
+  onScroll();                         // text length changed, so refresh the ring
+}));
+
+// Romanian by default, unless the visitor picked English on an earlier visit
+function initialLanguage() {
+  try { return localStorage.getItem('lang') === 'en' ? 'en' : 'ro'; } catch (e) { return 'ro'; }
+}
+
 /* ---------- Nav ---------- */
 const nav = document.getElementById('nav');
 const navToggle = document.getElementById('navToggle');
@@ -173,17 +208,18 @@ gongEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '
 
 /* ---------- Bowls ---------- */
 const bowls = [
-  { name: 'Root',   note: 'earth',  f: 130.8, size: 92 },
-  { name: 'Belly',  note: 'warmth', f: 174.6, size: 82 },
-  { name: 'Heart',  note: 'love',   f: 220.0, size: 72 },
-  { name: 'Throat', note: 'truth',  f: 293.7, size: 62 },
-  { name: 'Crown',  note: 'light',  f: 392.0, size: 52 },
+  // names and notes are in translations.js, e.g. 'bowl.root.name'
+  { id: 'root',   f: 130.8, size: 92 },
+  { id: 'belly',  f: 174.6, size: 82 },
+  { id: 'heart',  f: 220.0, size: 72 },
+  { id: 'throat', f: 293.7, size: 62 },
+  { id: 'crown',  f: 392.0, size: 52 },
 ];
 const bowlsRow = document.getElementById('bowlsRow');
 bowls.forEach((b, i) => {
   const btn = document.createElement('button');
   btn.className = 'bowl';
-  btn.setAttribute('aria-label', `Play the ${b.name} bowl`);
+  btn.setAttribute('data-i18n-aria-label', `bowl.${b.id}.label`);
   const w = b.size, h = b.size * 0.62;
   btn.innerHTML = `
     <svg width="${w}" height="${h}" viewBox="0 0 100 62">
@@ -192,22 +228,23 @@ bowls.forEach((b, i) => {
       <ellipse class="rim" cx="50" cy="18" rx="42" ry="10" fill="#D9B060" stroke="#C69B45" stroke-width="2"/>
       <ellipse cx="50" cy="18" rx="30" ry="6.5" fill="#8F6A25" opacity=".55"/>
     </svg>
-    <div class="b-name">${b.name}</div>
-    <div class="b-note">${b.note}</div>`;
+    <div class="b-name" data-i18n="bowl.${b.id}.name"></div>
+    <div class="b-note" data-i18n="bowl.${b.id}.note"></div>`;
   btn.addEventListener('click', () => {
     playBowl(b.f);
     btn.classList.remove('singing'); void btn.offsetWidth; btn.classList.add('singing');
   });
   bowlsRow.appendChild(btn);
 });
+applyLanguage(initialLanguage());     // everything translatable is on the page now
 
 /* ---------- Mini sound bath ---------- */
 let bathTimer = null;
 const bathBtn = document.getElementById('bathBtn');
 bathBtn.addEventListener('click', () => {
-  if (bathTimer) { clearInterval(bathTimer); bathTimer = null; bathBtn.textContent = '▶ one-minute mini sound bath'; return; }
+  if (bathTimer) { clearInterval(bathTimer); bathTimer = null; setText(bathBtn, 'bath.start'); return; }
   audio();
-  bathBtn.textContent = '■ stop the bath';
+  setText(bathBtn, 'bath.stop');
   playGong(0.55);
   let count = 0;
   bathTimer = setInterval(() => {
@@ -216,7 +253,7 @@ bathBtn.addEventListener('click', () => {
     const el = bowlsRow.children[bowls.indexOf(b)];
     el.classList.remove('singing'); void el.offsetWidth; el.classList.add('singing');
     if (++count % 7 === 0) playGong(0.4);
-    if (count >= 18) { clearInterval(bathTimer); bathTimer = null; bathBtn.textContent = '▶ one-minute mini sound bath'; }
+    if (count >= 18) { clearInterval(bathTimer); bathTimer = null; setText(bathBtn, 'bath.start'); }
   }, 3300);
 });
 
@@ -227,21 +264,21 @@ let breathing = false;
 breathCircle.addEventListener('click', () => {
   if (breathing) return;
   breathing = true;
-  breathCircle.textContent = 'inhale…';
+  setText(breathCircle, 'breath.inhale');
   breathCircle.classList.add('inhale');
   playBowl(174.6, 0.25, 9);
   setTimeout(() => {
-    breathCircle.textContent = 'hold';
+    setText(breathCircle, 'breath.hold');
   }, 4000);
   setTimeout(() => {
-    breathCircle.textContent = 'exhale…';
+    setText(breathCircle, 'breath.exhale');
     breathCircle.classList.remove('inhale');
     breathCircle.classList.add('exhale');
   }, 5500);
   setTimeout(() => {
-    breathCircle.textContent = 'again?';
+    setText(breathCircle, 'breath.again');
     breathCircle.classList.remove('exhale');
-    breathNote.textContent = 'beautiful. imagine a whole hour of that.';
+    setText(breathNote, 'breath.done');
     breathing = false;
   }, 10500);
 });
