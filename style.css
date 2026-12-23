@@ -13,6 +13,10 @@
   --plum-soft:#9A3B77;
   --aubergine:#38102E;
   --night:#26091F;
+  /* gong section + footer: halfway between the top section and the near-black purple */
+  --purple-bg:
+    radial-gradient(1200px 700px at 50% -10%, #752E5E 0%, transparent 60%),
+    linear-gradient(165deg,#611B49 0%, #441135 100%);
   --cream:#FBF5E9;
   --sand:#EDE0C8;
   --straw:#D9C49A;
@@ -188,9 +192,7 @@ p.lede{font-size:1.06rem;max-width:62ch;color:var(--ink-soft);}
 
 /* ---------- Sound temple (dark) ---------- */
 .dark{
-  background:
-    radial-gradient(900px 500px at 15% 0%, rgba(154,59,119,.25), transparent 60%),
-    linear-gradient(180deg,var(--aubergine),var(--night));
+  background:var(--purple-bg);
   color:var(--cream);
 }
 .gong-stage{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2.5rem;}
@@ -321,7 +323,7 @@ p.lede{font-size:1.06rem;max-width:62ch;color:var(--ink-soft);}
 
 /* ---------- Footer ---------- */
 footer{
-  background:var(--night);color:rgba(251,245,233,.7);
+  background:var(--purple-bg);color:rgba(251,245,233,.85);
   text-align:center;padding:3.6rem 1.5rem 2.4rem;
 }
 footer .f-logo{width:64px;height:auto;margin:0 auto 1rem;opacity:.9;}
