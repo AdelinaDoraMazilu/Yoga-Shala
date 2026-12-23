@@ -13,7 +13,7 @@
   --plum-soft:#9A3B77;
   --aubergine:#38102E;
   --night:#26091F;
-  /* gong section + footer: halfway between the top section and the near-black purple */
+  /* gong section, address card + footer: halfway between the top section and the near-black purple */
   --purple-bg:
     radial-gradient(1200px 700px at 50% -10%, #752E5E 0%, transparent 60%),
     linear-gradient(165deg,#611B49 0%, #441135 100%);
@@ -94,17 +94,23 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;}
 
 /* ---------- Hero ---------- */
 .hero{
+  /* photo of the shala, standing on the bottom edge; its purple top melts into the glow above */
+  --photo:url("assets/hero-shala.webp");
+  --photo-w:max(100vw, 1000px);
   position:relative;min-height:100svh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;color:var(--cream);
   background:
-    radial-gradient(1200px 700px at 50% -10%, #A0407E 0%, transparent 60%),
-    radial-gradient(900px 600px at 85% 110%, #55163F 0%, transparent 55%),
-    linear-gradient(165deg,#8A2564 0%, #61194A 45%, var(--aubergine) 100%);
+    linear-gradient(0deg, rgba(95,25,73,.85) 0, rgba(95,25,73,0) 9rem),
+    radial-gradient(1200px 600px at 50% -10%, #A0407E 0%, rgba(160,64,126,0) 60%),
+    linear-gradient(180deg, #8A2564 0, rgba(138,37,100,0) 22rem),
+    var(--photo) center bottom / var(--photo-w) auto no-repeat,
+    #5F1949;
   overflow:hidden;
-  padding:6rem 1.5rem 4rem;
+  /* the gong frame is .34 x photo width tall: this padding keeps the buttons just above it */
+  padding:5.5rem 1.5rem calc(var(--photo-w) * .34 + 1rem);
 }
-.hero-stars{position:absolute;inset:0;pointer-events:none;}
+.hero-stars{position:absolute;inset:0 0 55% 0;pointer-events:none;}
 .hero-stars i{
   position:absolute;width:3px;height:3px;border-radius:50%;
   background:var(--brass-light);opacity:0;
@@ -112,15 +118,24 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;}
 }
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.7;transform:scale(1)}}
 
-.hero-logo{width:min(180px,40vw);height:auto;margin-bottom:1.6rem;filter:drop-shadow(0 12px 40px rgba(0,0,0,.35));animation:breathe 7s var(--ease-breath) infinite;}
+/* The picture mark sits between 30.3% and 62.2% of the logo image; each layer hides the rest. */
+.hero-logo{
+  position:relative;width:min(560px,100%);
+  filter:drop-shadow(0 12px 40px rgba(0,0,0,.35));
+}
+.hero-logo img{width:100%;height:auto;}
+.hero-logo .words{clip-path:polygon(0 0,30.3% 0,30.3% 100%,62.2% 100%,62.2% 0,100% 0,100% 100%,0 100%);}
+.hero-logo .mark{
+  position:absolute;inset:0;clip-path:inset(0 37.8% 0 30.3%);
+  transform-origin:45.9% 42.4%;animation:breathe 7s var(--ease-breath) infinite;
+}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 
-.hero h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:.06em;}
-.hero .sub{font-family:var(--font-script);font-size:clamp(1.6rem,3.6vw,2.6rem);color:var(--brass-light);margin-top:.2rem;}
-.hero .tagline{max-width:34ch;margin:1.4rem auto 0;font-weight:300;font-size:1.02rem;color:rgba(251,245,233,.82);letter-spacing:.03em;}
+.hero .tagline{max-width:56ch;margin:.9rem auto 0;font-weight:300;font-size:1.02rem;color:rgba(251,245,233,.82);letter-spacing:.03em;}
 
-.hero-cta{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.hero-cta{margin-top:1.6rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
 .btn{
+  font-family:var(--font-body);
   display:inline-block;padding:.85rem 1.9rem;border-radius:999px;
   font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
   transition:transform .3s,box-shadow .3s,background .3s,color .3s;border:1px solid transparent;
@@ -133,6 +148,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;}
 
 /* scroll cue: infinity that draws itself forever */
 .scroll-cue{
+  white-space:nowrap;
   position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:.4rem;
   color:rgba(251,245,233,.75);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
@@ -288,7 +304,7 @@ p.lede{font-size:1.06rem;max-width:62ch;color:var(--ink-soft);}
 /* ---------- Visit / map ---------- */
 .visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.6rem;align-items:stretch;margin-top:2.4rem;}
 .visit-card{
-  background:linear-gradient(160deg,var(--plum),var(--aubergine));
+  background:var(--purple-bg);
   color:var(--cream);border-radius:18px;padding:2.2rem;
   display:flex;flex-direction:column;justify-content:center;gap:1.2rem;
 }
@@ -332,6 +348,7 @@ footer small{display:block;margin-top:1.6rem;font-size:.75rem;letter-spacing:.08
 
 /* ---------- Floating next-breath button ---------- */
 .next-breath{
+  font-family:var(--font-body);
   position:fixed;right:1.4rem;bottom:1.4rem;z-index:70;
   width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;
   background:var(--cream);box-shadow:0 10px 30px rgba(56,16,46,.28);
@@ -371,6 +388,8 @@ footer small{display:block;margin-top:1.6rem;font-size:.75rem;letter-spacing:.08
   .about-visual{min-height:320px;}
 }
 @media(max-width:640px){
+  .hero{--photo:url("assets/hero-shala-small.webp");}
+  .scroll-cue{bottom:.9rem;gap:.2rem;}
   .nav,.nav.scrolled{padding-left:1rem;padding-right:1rem;}
   .nav-brand{gap:.45rem;}
   .nav-brand .word{font-size:.92rem;letter-spacing:.04em;}

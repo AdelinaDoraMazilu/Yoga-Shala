@@ -26,6 +26,8 @@
 <title data-i18n="meta.title">Yoga Shala Shangri La — Welcome home, to the paradise within</title>
 <meta name="description" data-i18n-content="meta.description" content="Yoga Shala Shangri La — a warm yoga home in Timișoara. Hatha, Vinyasa, Yin, gong baths and Peter Hess singing bowl journeys." />
 <link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preload" as="image" type="image/webp" href="assets/hero-shala.webp" media="(min-width:641px)">
+<link rel="preload" as="image" type="image/webp" href="assets/hero-shala-small.webp" media="(max-width:640px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Caveat:wght@500;600&family=Mulish:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -64,9 +66,11 @@
 <!-- ==================== HERO ==================== -->
 <header class="hero" id="top">
   <div class="hero-stars" id="stars" aria-hidden="true"></div>
-  <img class="hero-logo breathe-img" src="assets/logo-white.png" alt="Yoga Shala Shangri La logo" style="filter:drop-shadow(0 12px 40px rgba(0,0,0,.35));animation:breathe 7s var(--ease-breath) infinite;">
-  <h1>Yoga Shala</h1>
-  <div class="sub script">Shangri La</div>
+  <!-- your long logo, shown twice: the words stay still, the picture mark breathes -->
+  <h1 class="hero-logo">
+    <img class="words" src="assets/Logo-long-white.png" width="1355" height="449" alt="Yoga Shala Shangri La">
+    <img class="mark" src="assets/Logo-long-white.png" width="1355" height="449" alt="" aria-hidden="true">
+  </h1>
   <p class="tagline" data-i18n="hero.tagline">Welcome home… to the paradise within. A small, warm shala where breath, movement and sound meet.</p>
   <div class="hero-cta">
     <a class="btn btn-brass" href="#schedule" data-i18n="hero.schedule">See the schedule</a>
