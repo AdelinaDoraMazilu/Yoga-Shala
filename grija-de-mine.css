@@ -1,0 +1,77 @@
+/* ============================================================
+   GRIJĂ DE MINE — page styles (menu, footer and colours come from style.css)
+   The poster is measured in the points of the original PDF (595 x 899):
+   --pt is the size of one PDF point on the screen.
+   ============================================================ */
+.care{
+  --pt:calc(min(900px, 100vw - 2rem) / 595.3);
+  --care-plum:#6D1B53;
+  --care-red:#ED1C24;
+  position:relative;z-index:1;overflow:hidden;
+  background:#fff;color:var(--care-plum);font-family:var(--font-display);
+  padding:4.2rem 0 2rem;
+}
+.nav-links a[aria-current="page"]{color:var(--plum);font-weight:700;}
+.nav.scrolled .nav-toggle[aria-expanded="true"] span{background:var(--cream);}
+.shapes{position:absolute;}
+.poster{position:relative;width:calc(var(--pt) * 595.3);height:calc(var(--pt) * 899);margin:0 auto;}
+.poster strong{font-weight:900;}
+.poster > *{position:absolute;}
+.decor{inset:0;width:100%;height:100%;overflow:visible;}
+
+/* ---------- Texts around the tree ---------- */
+.blob > *{position:absolute;}
+.blob > svg{inset:0;width:100%;height:100%;overflow:visible;}
+.blob h1,.blob p{left:0;right:0;text-align:center;white-space:nowrap;font-weight:300;}
+.blob p{font-size:calc(var(--pt) * 14.6);line-height:calc(var(--pt) * 21);}
+
+.blob-title{left:calc(var(--pt) * 8);top:calc(var(--pt) * 82);width:calc(var(--pt) * 229);height:calc(var(--pt) * 215);}
+.blob-title h1{top:calc(var(--pt) * 29);left:calc(var(--pt) * 8);font-size:calc(var(--pt) * 32.5);line-height:calc(var(--pt) * 36);}
+
+.blob-online{left:calc(var(--pt) * 374);top:calc(var(--pt) * 153);width:calc(var(--pt) * 211);height:calc(var(--pt) * 194);}
+.blob-online img{left:calc(var(--pt) * 53);top:calc(var(--pt) * 27);width:calc(var(--pt) * 90);height:auto;}
+.blob-online p{top:calc(var(--pt) * 58);left:calc(var(--pt) * -11);}
+
+.blob-hint{left:calc(var(--pt) * 16);top:calc(var(--pt) * 358);width:calc(var(--pt) * 139);height:calc(var(--pt) * 130);}
+.blob-hint p{top:calc(var(--pt) * 32);}
+
+.question{
+  top:calc(var(--pt) * 37.7);left:calc(var(--pt) * 7);right:0;margin:0;text-align:center;
+  color:var(--care-red);font-size:calc(var(--pt) * 25.6);line-height:calc(var(--pt) * 26);
+}
+.closing{
+  top:calc(var(--pt) * 838.5);left:calc(var(--pt) * 5);right:0;text-align:center;font-weight:300;
+  font-size:calc(var(--pt) * 25.6);line-height:calc(var(--pt) * 36);
+}
+.closing svg{display:inline-block;width:.96em;height:.96em;vertical-align:-.2em;fill:currentColor;}
+
+/* ---------- Tree ---------- */
+.tree{
+  left:calc(var(--pt) * 34);top:calc(var(--pt) * 99);width:calc(var(--pt) * 535);height:calc(var(--pt) * 725);
+  max-width:none;overflow:visible;
+}
+.tree text{fill:#fff;text-anchor:middle;}
+.tree .time text{font-size:33.6px;}
+.tree .time .unit{font-size:12.6px;}
+.tree .kind{font-size:15.6px;}
+.tree a text{font-size:23.7px;font-weight:900;transition:fill .25s;}
+.tree a .plus{font-weight:400;}
+.tree a .u{text-decoration:underline;text-decoration-thickness:1.2px;text-underline-offset:2px;text-decoration-skip-ink:none;}
+.tree a rect{fill:transparent;stroke:transparent;stroke-width:2;transition:fill .25s;}
+.tree a:hover rect{fill:rgba(255,255,255,.14);}
+.tree a:hover text{fill:#FCF1B4;}
+.tree a:focus{outline:none;}
+.tree a:focus-visible rect{stroke:#fff;fill:rgba(0,0,0,.16);}
+
+/* ---------- Phones and small tablets: texts on top, tree on the full width ---------- */
+@media(max-width:700px){
+  .care{--pt:min(100vw / 255, 1.7px);padding:5rem 0 3rem;}
+  .poster{width:100%;height:auto;display:flex;flex-direction:column;align-items:center;}
+  .poster > *{position:relative;left:auto;top:auto;}
+  .poster > .decor{position:absolute;inset:0;}
+  .blob-title h1{left:0;}
+  .blob-online,.blob-hint{--pt:min(100vw / 270, 1.35px);margin-top:1rem;}
+  .question{margin:2.2rem 0 1rem;}
+  .tree{width:100%;height:auto;}
+  .closing{margin-top:1.4rem;padding:0 1rem;font-size:1.5rem;line-height:1.35;text-wrap:balance;}
+}

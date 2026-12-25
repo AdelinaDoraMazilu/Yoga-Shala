@@ -19,6 +19,7 @@ const RO = {
   'nav.about': 'Despre noi',
   'nav.sound': 'Templul sunetului',
   'nav.schedule': 'Program',
+  'nav.care': 'Grijă de mine',
   'nav.visit': 'Cum ajungi',
   'nav.contact': 'Contact',
   'nav.home': 'Yoga Shala Shangri La — acasă',

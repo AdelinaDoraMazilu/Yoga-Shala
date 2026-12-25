@@ -373,7 +373,12 @@ footer small{display:block;margin-top:1.6rem;font-size:.75rem;letter-spacing:.08
 .next-breath:hover .tip{opacity:1;}
 
 /* ---------- Responsive ---------- */
-@media(max-width:1140px){
+/* six menu items: a little tighter on small laptops, hamburger below that */
+@media(max-width:1320px){
+  .nav-links{gap:1.1rem;}
+  .nav-links a{letter-spacing:.1em;}
+}
+@media(max-width:1210px){
   .nav-links{
     position:fixed;inset:0 0 auto 0;top:0;padding:5rem 2rem 2rem;
     flex-direction:column;gap:1.2rem;background:rgba(38,9,31,.97);

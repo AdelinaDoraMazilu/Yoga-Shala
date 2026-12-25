@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  GRIJĂ DE MINE — subpagină (doar în română)
+  Files: grija-de-mine.html + grija-de-mine.css (+ style.css for the menu, footer and colours)
+  Made from assets/Infografic-GrijaDeMine.pdf
+
+  ✏️  QUICK EDITS (search in this file):
+  1. VIDEO LINKS → search "youtu"      (one link per practice, 7 in total)
+  2. TEXTS       → search the words you see on the page
+============================================================ -->
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grijă de mine în timpul Sărbătorilor de Iarnă — Yoga Shala Shangri La</title>
+<meta name="description" content="Cât timp pot aloca pentru mine? Practici online de yoga, mobilitate, meditație și Yoga Nidra, de la 5 minute la peste o oră, din confortul și căldura propriei case." />
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Caveat:wght@500;600&family=Mulish:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/wsa3dmv.css?v=2">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="grija-de-mine.css">
+</head>
+<body>
+<!-- ==================== NAV ==================== -->
+<nav class="nav scrolled" id="nav">
+  <a class="nav-brand" href="index.html" aria-label="Yoga Shala Shangri La — acasă">
+    <img src="assets/logo.png" alt="" aria-hidden="true">
+    <span class="word" aria-hidden="true">
+      <img class="on-dark" src="assets/menu-logo-light.png" width="848" height="130" alt="">
+      <img class="on-light" src="assets/menu-logo-plum.png" width="848" height="130" alt="">
+    </span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Deschide meniul" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#about">Despre noi</a></li>
+    <li><a href="index.html#sound">Templul sunetului</a></li>
+    <li><a href="index.html#schedule">Program</a></li>
+    <li><a href="grija-de-mine.html" aria-current="page">Grijă de mine</a></li>
+    <li><a href="index.html#visit">Cum ajungi</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- the snowflakes and dots that repeat in the drawing -->
+<svg class="shapes" width="0" height="0" aria-hidden="true">
+  <defs>
+    <path id="s1" d="M0 0C-1 1-1.5 3.4-1.8 8.8C-1.9 11.6-2.1 13.9-2.2 13.9C-2.2 13.9-4.4 11.8-6.9 9.3C-10.5 5.7-11.7 4.7-12.5 4.9C-13.9 5.1-14.5 6.2-13.8 7.4C-13.5 7.9-11.5 10.3-9.3 12.9C-7.1 15.4-5.3 17.5-5.3 17.7C-5.3 17.8-8.3 17.9-11.9 18C-17.2 18.1-18.8 18.2-19.3 18.7C-21 20.4-17.6 21.6-10.2 22.1L-5.6 22.3L-7.5 23.8C-8.5 24.6-10.6 26.5-12.2 28.1C-14.8 30.6-15.1 31-14.9 32.2C-14.8 33.5-14.7 33.6-13.6 33.8C-12.5 33.9-11.5 33.3-7.5 30.1C-4.9 28.1-2.7 26.4-2.6 26.4C-2.6 26.4-2.7 28.7-2.9 31.6C-3.1 34.5-3.1 37.6-2.9 38.6C-2.5 40.1-2.4 40.3-1.3 40.3C-0.3 40.3 0.1 40 0.5 39.2C1.1 37.9 2.3 31 2.3 28.6C2.3 25.1 2.5 25.2 7.2 29.9C10.5 33.4 11.7 34.3 12.6 34.3C15.4 34.3 14.1 30.7 9.3 25.7L6.2 22.3L12.4 22.1C20.6 21.6 22.8 20.7 20.5 18.7C19.7 17.9 18.8 17.9 12.9 17.7L6.1 17.6L11.5 12.5C16.4 7.8 16.8 7.4 16.3 6.5C16.1 6 15.5 5.6 15.1 5.6C14.3 5.6 10.2 8.3 5.8 11.8C4.5 12.7 3.3 13.5 3.1 13.5C2.9 13.5 2.7 11.4 2.7 8.8C2.7 2.6 2.4 0.3 1.4-0.2C0.9-0.5 0.5-0.5 0 0"/>
+    <path id="s2" d="M0 0C-0.1 0.1-0.2 1.4-0.2 2.8C-0.2 4.3-0.2 5.4-0.3 5.4C-0.4 5.4-1.3 4.8-2.3 4C-4.2 2.4-4.5 2.3-4.8 2.8C-5 3-4.3 3.8-3.1 4.9L-1.2 6.6L-2.7 6.6C-5 6.6-6.4 7-6.4 7.4C-6.4 7.7-5.8 7.8-3.9 7.8L-1.3 7.8L-3 9.6C-3.9 10.6-4.6 11.6-4.6 11.8C-4.3 12.5-3.7 12.2-2 10.6L-0.2 8.9L-0.2 10.8C-0.2 13.1 0.1 14.1 0.6 14.1C0.9 14.1 1 13.5 1 11.6C1 10.2 1.1 9 1.2 8.9C1.3 8.8 2.1 9.4 3 10.2C4 11 4.9 11.7 5.1 11.7C5.9 11.7 5.4 10.8 3.8 9.3C2 7.5 2.1 7.3 4.5 7.3C6 7.2 7.4 6.8 7.1 6.3C7 6.2 5.8 6 4.5 6L2.1 6L3.8 4.3C4.7 3.4 5.5 2.4 5.5 2.3C5.5 1.4 4.8 1.7 3 3.4L1.1 5.2L0.9 2.9C0.6 0.5 0.4-0.4 0 0"/>
+    <path id="s3" d="M0 0C0 0.4-0.6 1-0.9 1C-1.2 1-1.2 0.3-0.8 0C-0.4-0.5 0-0.4 0 0M-1.9-2.2C-3.2-1.7-4.4-0.5-5.1 0.8C-5.8 2.3-5.8 3-5.4 4.4C-4.7 7-1.2 8.8 1.4 8C2.6 7.6 4.1 6 4.6 4.7C5.3 2.6 4.1-1 2.4-2C1.6-2.5-0.8-2.6-1.9-2.2"/>
+    <path id="s4" d="M0 0C0 0.1-0.2 0.4-0.4 0.4C-0.5 0.4-0.5 0.1-0.3-0.1C-0.1-0.2 0-0.2 0 0M-0.8-1C-1.4-0.8-2-0.3-2.3 0.3C-2.6 1-2.6 1.3-2.4 1.9C-2.1 3.1-0.5 3.9 0.7 3.6C1.2 3.4 1.9 2.7 2.1 2.1C2.4 1.1 1.9-0.5 1.1-0.9C0.7-1.2-0.3-1.2-0.8-1"/>
+    <path id="s5" d="M0 0C-8.5 4.5-16.4 18.3-29.2 52.2C-35.7 69.9-41.4 84-41.9 83.9C-42.4 83.7-51.7 66.3-62.7 45.1C-78.5 14.6-83.9 6.5-89.3 5.6C-98.6 4.1-104.5 9.8-102.6 18.8C-101.8 22.8-93.8 42.5-85 63C-76 83.2-69.1 100.5-69.3 101.3C-69.6 102.1-88.9 96.8-112.2 90C-145.7 80-155.9 77.9-160.1 79.8C-174.3 87.2-155.5 101.8-109.4 119.6L-80.9 130.4L-95.5 136.2C-103.5 139.2-121 147-134.1 153.6C-155.5 164.2-158.3 166.5-159.9 174.4C-161.6 182.6-160.9 184-154.1 187C-147.3 189.7-139.9 188-108.3 175.9C-87.9 168.2-70.5 161.8-69.9 162C-69.7 162.1-74.9 176.9-82.1 194.7C-88.9 212.6-95.2 232.6-96.1 239C-97 249.4-96.3 250.8-89.3 253C-83.4 254.9-79.8 254-75.8 249.8C-69.2 242.9-47.7 201.2-42.9 185.9C-36 164.1-34.7 164.8-14.9 204.1C-0.4 232.8 5 240.9 10.7 242.7C28.7 248.4 27.5 223.1 7.3 181.5L-5.9 154.2L33.9 164.7C87.1 178.7 102.9 177.3 92.3 159.5C88.9 153.5 82.9 151 45.9 138.1L3.1 123.7L47.5 102.3C88.3 82.5 91.7 80.4 90.4 74.2C89.8 70.5 86.9 66.7 84.2 65.8C79.1 64.2 48.2 73 13 86.2C3 89.7-6.1 92.3-7.5 91.9C-8.8 91.4-5.6 77.7-0.4 61.1C12 22 14.5 6.6 9.3 1.5C6.4-1.5 3.9-2 0 0"/>
+    <path id="s6" d="M0 0C-2.4 9.4 2.4 24.5 18.9 56.8C27.5 73.5 34.2 87.2 33.7 87.5C33.2 87.8 14.1 82.9-9 76.7C-42.2 67.8-51.8 66.4-56 69.8C-63.4 75.6-63.2 83.8-55.3 88.5C-51.8 90.6-31.9 98-10.8 105.2C10.2 112.3 27.7 118.8 28.1 119.5C28.5 120.2 11.6 130.9-9.1 143.6C-39.1 161.5-47.6 167.7-49 172C-53.1 187.5-29.6 183.5 14.6 161.5L41.8 147.7L36.3 162.4C33 170.3 27 188.5 23.1 202.6C16.5 225.5 16.3 229.2 21 235.7C25.9 242.4 27.4 242.8 34.2 239.9C40.8 236.7 44.5 230.1 56.9 198.6C65 178.3 72 161.2 72.5 160.9C72.8 160.7 80.2 174.7 88.5 191.9C97.1 209 107.6 227.2 111.8 232.1C118.8 239.8 120.4 240.2 126.7 236.5C132.1 233.4 133.8 230.2 133.4 224.4C132.7 214.9 116.4 170.9 108.4 157C96.9 137.2 98.3 136.7 140.7 148.6C171.7 157.2 181.3 158.7 186.4 155.7C202.8 146.2 183.3 130 139 117L109.9 108.3L144.5 86C190.7 56.1 200.4 43.5 180 39.3C173.3 37.8 167.4 40.5 132.9 59.2L93.5 81.1L107.6 33.9C120.5-9.6 121.2-13.5 115.7-16.8C112.6-18.8 107.8-19.2 105.3-17.8C100.7-15.1 86.4 13.6 72.4 48.5C68.2 58.3 64 66.8 62.8 67.5C61.6 68.2 53.6 56.5 44.8 41.5C24.4 6 14.6-6.2 7.4-5.9C3.2-5.7 1.2-4.2 0 0"/>
+    <path id="s7" d="M0 0C-0.2 0.2-0.4 2.3-0.4 4.6C-0.4 6.9-0.5 8.9-0.6 8.9C-0.7 8.9-2.2 7.8-3.8 6.5C-6.8 3.9-7.3 3.7-7.9 4.6C-8.1 5-7.1 6.3-5.1 8L-2 10.8L-4.5 10.8C-8.1 10.8-10.5 11.3-10.5 12C-10.5 12.6-9.5 12.7-6.3 12.7L-2.2 12.7L-4.9 15.7C-6.4 17.3-7.5 18.8-7.4 19.1C-7.1 20.3-6 19.9-3.3 17.3L-0.4 14.5L-0.4 17.6C-0.4 21.3 0 22.8 0.9 22.8C1.4 22.8 1.6 21.9 1.6 18.8C1.6 16.6 1.7 14.7 1.9 14.5C2 14.4 3.4 15.3 4.8 16.6C6.3 17.9 7.8 19 8.2 19C9.5 19 8.7 17.6 6.1 15.1C3.2 12.2 3.3 11.9 7.2 11.8C9.6 11.8 11.9 11 11.4 10.3C11.3 10.1 9.4 9.8 7.2 9.8L3.3 9.8L6.1 7C7.5 5.5 8.8 4 8.8 3.7C8.8 2.3 7.6 2.8 4.7 5.5L1.7 8.4L1.3 4.7C0.9 0.8 0.6-0.6 0 0"/>
+  </defs>
+</svg>
+
+<main class="care">
+  <div class="poster">
+    <!-- background snowflakes -->
+    <svg class="decor" viewBox="0 0 595.3 899" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="#FBE3CC" opacity=".25"><use href="#s5" x="643.3" y="358.2"/><use href="#s6" x="-56.9" y="318.1"/><use href="#s5" x="570.2" y="-113.5"/></g>
+      <g fill="#FBE3CC"><use href="#s7" x="398.3" y="212.4"/><use href="#s1" x="519.6" y="269.5"/><use href="#s1" x="541.7" y="383.0"/><use href="#s1" x="511.7" y="502.5"/><use href="#s1" x="152.2" y="320.1"/><use href="#s1" x="63.4" y="425.3"/><use href="#s1" x="509.3" y="61.9"/><use href="#s1" x="115.5" y="25.9"/><use href="#s7" x="476.5" y="426.6"/><use href="#s7" x="551.7" y="602.8"/><use href="#s7" x="74.7" y="350.2"/><use href="#s7" x="49.4" y="635.5"/><use href="#s7" x="423.2" y="103.5"/><use href="#s3" x="98.3" y="512.1"/><use href="#s3" x="38.3" y="569.2"/><use href="#s3" x="40.8" y="711.6"/><use href="#s3" x="33.1" y="393.0"/><use href="#s3" x="558.1" y="466.0"/><use href="#s3" x="478.2" y="379.3"/><use href="#s3" x="531.0" y="113.7"/><use href="#s3" x="463.6" y="45.7"/><use href="#s3" x="551.9" y="31.4"/><use href="#s3" x="61.1" y="52.5"/><use href="#s7" x="550.7" y="166.2"/><use href="#s3" x="439.1" y="302.6"/></g>
+    </svg>
+
+    <!-- title -->
+    <header class="blob blob-title">
+      <svg viewBox="8 82 229 215" aria-hidden="true">
+        <path fill="#FDD5C0" opacity=".55" d="M52.6 249.2C28.7 330.1 141.5 295.8 203.8 224.6C266.1 153.5 229.9 72.8 165.9 94.9C101.8 116.9 57.3 48.9 19.0 109.4C-19.4 169.8 64.5 208.9 52.6 249.2"/>
+        <path fill="#6D1B53" opacity=".14" d="M24.0 146.0C21.2 149.6 18.6 153.4 16.2 157.6C12.2 164.4 10.9 172.9 12.2 183.1C13.5 192.5 17.1 203.1 22.6 213.9C33.6 235.4 51.3 255.9 69.9 268.7C95.8 286.4 118.8 286.3 133.0 268.4C144.6 254.0 161.1 250.2 177.2 246.6C198.8 241.8 219.3 237.2 224.9 206.5C226.1 199.8 227.6 183.4 225.2 164.6C223.3 149.1 218.0 127.6 204.1 112.6C190.6 98.2 171.4 92.3 147.1 95.1C94.9 101.0 52.1 108.8 24.0 146.0M218.2 229.2C215.5 232.7 212.2 235.7 208.5 238.2C199.6 244.0 189.0 246.4 177.7 248.9C162.1 252.5 145.9 256.1 134.9 269.9C126.8 280.0 116.5 284.9 104.1 284.3C93.2 283.9 81.0 279.1 68.6 270.6C49.7 257.6 31.7 236.9 20.5 215.0C14.8 204.0 11.2 193.0 9.9 183.4C8.5 172.7 9.9 163.6 14.1 156.4C27.2 134.2 44.4 119.2 68.3 109.3C89.6 100.5 115.1 96.3 146.8 92.7C171.9 89.8 191.8 96.0 205.8 111.0C212.0 117.6 217.1 126.1 220.9 136.1C224.0 144.5 226.3 154.0 227.6 164.3C230.0 183.4 228.5 200.1 227.3 207.0C225.6 215.9 222.6 223.3 218.2 229.2"/>
+        <g fill="#F3D3B9" opacity=".75"><use href="#s1" x="46.3" y="143.9"/><use href="#s7" x="215.9" y="149.4"/><use href="#s7" x="108.5" y="254.2"/></g>
+      </svg>
+      <h1><strong>Grijă de mine</strong><br>în timpul<br>Sărbătorilor<br>de Iarnă</h1>
+    </header>
+
+    <!-- online practices -->
+    <div class="blob blob-online">
+      <svg viewBox="374 153 211 194" aria-hidden="true">
+        <path fill="#FBE3CC" opacity=".58" d="M502.1 346.2C452.9 346.2 405.4 336.7 381.6 261.5C357.7 186.3 400.7 163.2 449.9 163.2C499.1 163.2 553.1 148.9 567.5 216.9C582.0 284.8 551.2 346.2 502.1 346.2"/>
+        <path fill="#6D1B53" opacity=".27" d="M466.6 338.3C467.1 338.3 467.5 338.3 468.0 338.3C523.2 338.0 565.7 304.2 577.7 272.5C584.1 255.5 581.5 240.5 570.3 230.5C564.9 225.6 558.8 219.0 551.9 211.3C530.2 187.3 502.1 156.3 469.3 156.3C460.9 156.3 452.3 158.3 443.3 163.0C378.2 196.9 375.8 230.7 379.6 278.4C381.3 300.8 390.3 316.4 407.1 326.1C421.1 334.3 440.6 338.3 466.6 338.3M469.3 153.9C471.3 153.9 473.2 154.0 475.2 154.2C485.0 155.3 494.7 158.9 505.0 165.2C523.7 176.6 540.3 194.9 553.7 209.7C560.6 217.4 566.5 224.0 571.9 228.7C578.0 234.2 581.8 241.0 583.0 249.0C584.2 256.6 583.2 264.8 579.9 273.4C573.5 290.2 559.1 306.9 540.3 319.2C525.5 328.9 500.9 340.5 468.0 340.7C440.9 340.8 420.5 336.7 405.9 328.2C397.5 323.3 390.9 316.8 386.1 309.0C381.1 300.6 378.1 290.4 377.2 278.6C375.4 256.2 374.5 234.4 383.3 214.6C392.4 194.1 411.1 177.1 442.2 160.9C451.1 156.3 460.2 153.9 469.3 153.9"/>
+        <path fill="#6D1B53" d="M466.5 308.3C466.5 310.9 467.1 313.3 468.3 315.7C471.1 320.9 475.4 324.7 480.1 328.1C480.4 328.3 480.7 328.3 480.8 327.9C481.8 325.9 483.4 324.4 485.0 323.0C487.0 321.1 489.1 319.3 490.7 317.0C492.5 314.6 493.9 312.0 493.8 308.8C493.7 306.1 491.8 304.1 489.1 304.0C487.2 303.9 485.5 304.6 484.0 305.9C482.4 307.2 481.4 308.7 480.8 310.7C480.7 311.1 480.5 311.6 479.8 311.6C479.2 311.5 479.1 311.0 479.0 310.4C479.0 310.1 479.0 309.8 479.0 309.5C478.9 307.5 478.4 305.7 477.2 304.0C475.1 301.3 471.6 300.7 469.0 302.7C467.0 304.2 466.5 306.4 466.5 308.3M480.5 306.9C481.8 305.0 483.4 303.8 485.3 302.9C486.9 302.2 488.6 302.0 490.3 302.3C493.8 303.0 495.9 306.1 495.6 309.8C495.1 314.0 493.1 317.4 490.3 320.4C488.8 321.9 487.3 323.3 485.8 324.7C484.2 326.2 482.7 327.8 482.0 330.0C481.8 330.8 480.9 331.0 480.3 330.5C476.6 327.6 472.8 324.9 469.8 321.2C467.3 317.9 465.3 314.5 464.7 310.3C464.5 308.4 464.6 306.6 465.2 304.8C467.3 299.2 474.3 297.9 478.2 302.4C479.3 303.7 480.0 305.1 480.5 306.9"/>
+      </svg>
+      <img src="assets/Logo-long-plum.png" width="700" height="232" alt="Yoga Shala Shangri La">
+      <p>Practici online, ce<br>pot fi realizate oricând,<br>din confortul și căldura<br>propriei case.</p>
+    </div>
+
+    <!-- click hint -->
+    <div class="blob blob-hint">
+      <svg viewBox="16 358 139 130" aria-hidden="true">
+        <path fill="#FBE3CC" opacity=".5" d="M70.0 358.0C102.2 358.0 133.3 364.3 148.9 413.8C164.5 463.3 136.3 478.5 104.2 478.5C72.0 478.5 36.7 487.9 27.2 443.2C17.8 398.4 37.9 358.0 70.0 358.0"/>
+        <path fill="#6D1B53" opacity=".25" d="M93.2 363.2C92.9 363.2 92.6 363.2 92.3 363.3C56.2 363.4 28.4 385.7 20.6 406.5C16.3 417.8 18.1 427.6 25.4 434.2C29.0 437.4 32.9 441.8 37.5 446.9C51.6 462.6 70.0 483.1 91.5 483.1C96.9 483.1 102.6 481.7 108.5 478.7C151.1 456.3 152.6 434.1 150.2 402.7C149.0 388.0 143.1 377.7 132.2 371.3C123.0 365.9 110.2 363.2 93.2 363.2M91.4 484.6C90.2 484.6 88.9 484.6 87.6 484.4C81.2 483.7 74.8 481.4 68.1 477.2C55.9 469.7 45.0 457.6 36.3 447.9C31.8 442.9 27.9 438.5 24.4 435.4C20.4 431.8 17.9 427.3 17.1 422.0C16.3 417.1 17.0 411.7 19.1 406.0C23.3 394.9 32.7 383.9 45.0 375.8C54.7 369.4 70.8 361.8 92.3 361.7C110.1 361.6 123.4 364.3 133.0 369.9C138.4 373.1 142.8 377.4 145.9 382.5C149.1 388.0 151.1 394.8 151.7 402.5C152.9 417.3 153.5 431.6 147.7 444.7C141.8 458.2 129.6 469.4 109.2 480.1C103.4 483.1 97.4 484.6 91.4 484.6"/>
+      </svg>
+      <p><strong>Click</strong> pe fiecare<br>practică pentru<br>a o deschide.</p>
+    </div>
+
+    <h2 class="question">Cât timp pot aloca<br><strong>pentru mine?</strong></h2>
+
+    <!-- the tree: every practice is a link to YouTube -->
+    <svg class="tree" viewBox="34 99 535 725" role="group" aria-label="Practici, după timpul pe care îl ai la dispoziție">
+      <g aria-hidden="true">
+        <path fill="#64B75A" d="M37.7 820.2L564.7 821.4L305.9 140.0L292.2 140.0Z"/>
+        <path fill="#367C34" d="M215.9 344.1L388.5 357.4L425.1 453.8L167.4 473.7Z"/>
+        <path fill="#367C34" d="M124.3 588.7L486.9 616.7L521.7 708.2L66.5 743.2Z"/>
+        <path stroke="#fff" stroke-width="7" d="M212.9 343.9L391.5 357.6M164.4 473.9L428.1 453.6M121.3 588.5L489.9 616.9M63.5 743.4L524.7 707.9"/>
+        <path fill="#ED1C24" d="M329.1 142.3C329.1 141.8 329.0 141.4 328.6 141.5C327.8 141.7 327.3 142.5 327.0 143.2C326.9 143.6 327.2 143.8 327.6 143.8C328.6 143.7 328.9 142.9 329.1 142.3M269.5 130.6C270.4 129.7 270.1 128.7 270.2 127.7C270.2 125.5 270.4 123.3 271.5 121.3C271.8 120.8 272.8 120.4 271.9 119.8C271.1 119.4 270.5 120.1 270.3 120.7C268.9 123.9 268.9 127.2 269.5 130.6M329.8 130.1C332.0 126.7 328.9 118.7 325.3 118.4C328.3 121.8 329.9 125.6 329.8 130.1M262.9 126.7C263.0 127.8 263.1 128.8 263.3 129.8C263.4 130.4 263.5 131.3 264.3 131.0C265.0 130.9 264.8 130.1 264.7 129.6C264.1 126.6 264.6 123.8 265.6 121.0C267.2 116.6 270.5 114.4 275.2 114.3C276.9 114.2 278.5 114.5 280.1 115.0C280.7 115.2 281.6 115.8 281.9 114.8C282.1 114.1 281.2 113.9 280.6 113.7C274.5 111.6 267.1 112.4 264.1 120.8C263.5 122.8 263.0 124.7 262.9 126.7M322.7 111.7C329.0 111.7 332.8 114.6 334.2 119.7C335.7 125.1 334.9 130.2 332.2 135.0C331.9 135.6 331.3 136.4 332.1 136.9C333.0 137.4 333.3 136.4 333.6 135.8C336.5 129.8 337.3 123.7 334.7 117.3C331.0 108.0 319.7 108.9 312.6 113.6C312.3 113.8 312.1 114.1 312.4 114.5C312.5 114.6 312.9 114.7 313.1 114.7C313.9 114.4 314.7 114.1 315.5 113.7C318.1 112.5 320.9 111.8 322.7 111.7M299.5 125.8C300.8 122.0 302.5 118.6 305.1 115.5C309.1 110.7 314.2 107.6 320.5 106.7C333.7 104.8 343.7 115.2 341.2 128.1C340.2 133.3 337.7 137.8 334.4 141.8C328.8 148.7 322.2 154.4 315.8 160.5C310.4 165.5 305.4 170.8 301.1 176.8C299.5 179.2 299.0 179.2 297.1 177.0C290.6 169.9 283.3 163.8 276.3 157.3C270.1 151.5 264.3 145.4 260.4 137.8C258.0 133.1 256.7 128.2 257.3 122.9C259.0 108.7 274.3 103.4 285.5 109.1C291.7 112.3 295.8 117.4 298.5 123.7C298.8 124.3 298.8 125.2 299.5 125.8"/>
+        <g fill="#D1F0F8"><use href="#s1" x="311.0" y="225.5"/><use href="#s1" x="393.6" y="476.3"/><use href="#s1" x="468.3" y="755.8"/></g>
+        <g fill="#F6FCFE"><use href="#s2" x="303.2" y="194.3"/><use href="#s2" x="214.1" y="439.4"/><use href="#s2" x="434.7" y="734.1"/><use href="#s2" x="425.5" y="511.2"/><use href="#s2" x="98.7" y="790.9"/><use href="#s2" x="169.8" y="608.3"/><use href="#s2" x="336.7" y="384.1"/></g>
+        <g fill="#FCF1B4"><use href="#s3" x="378.8" y="432.2"/><use href="#s3" x="356.9" y="472.9"/><use href="#s3" x="304.5" y="557.1"/><use href="#s3" x="286.0" y="638.7"/><use href="#s3" x="313.2" y="680.1"/><use href="#s3" x="346.1" y="748.1"/><use href="#s3" x="419.2" y="802.2"/><use href="#s3" x="351.5" y="336.5"/><use href="#s3" x="282.7" y="259.9"/><use href="#s4" x="303.7" y="669.1"/><use href="#s4" x="321.5" y="697.6"/><use href="#s4" x="285.4" y="625.6"/><use href="#s4" x="299.0" y="572.5"/><use href="#s4" x="310.6" y="546.2"/><use href="#s4" x="347.8" y="486.5"/><use href="#s4" x="296.2" y="656.0"/><use href="#s4" x="327.3" y="710.5"/><use href="#s4" x="373.8" y="446.2"/><use href="#s4" x="360.6" y="364.4"/><use href="#s4" x="295.5" y="271.0"/><use href="#s4" x="336.2" y="734.1"/><use href="#s4" x="436.4" y="811.2"/></g>
+        <g fill="#ED1C24"><circle cx="251.5" cy="227.5" r="31.5"/><circle cx="387.5" cy="393.0" r="31.5"/><circle cx="316.0" cy="511.0" r="31.0"/><circle cx="116.5" cy="622.0" r="31.5"/><circle cx="383.0" cy="774.5" r="31.0"/></g>
+        <g fill="#F7DE49"><circle cx="169.5" cy="463.5" r="18.5"/><circle cx="288.5" cy="598.5" r="18.5"/><circle cx="515.5" cy="705.0" r="18.5"/><circle cx="59.5" cy="770.5" r="18.5"/></g>
+      </g>
+
+      <!-- 5 min -->
+      <g class="time"><text x="251.5" y="235.5">5</text><text class="unit" x="252.5" y="247.5">min</text></g>
+      <a href="https://youtu.be/adiKbYa5Lrs" target="_blank" rel="noopener" aria-label="Meditație ghidată, 5 minute (YouTube)">
+        <rect x="238" y="274" width="124" height="60" rx="8"/>
+        <text x="300" y="298"><tspan class="u">Meditație</tspan></text>
+        <text x="300" y="325"><tspan class="u">ghidată</tspan></text>
+      </a>
+
+      <!-- 10 min -->
+      <g class="time"><text x="388.5" y="401">10</text><text class="unit" x="388.5" y="412.5">min</text></g>
+      <a href="https://youtu.be/42d2OXtguxU" target="_blank" rel="noopener" aria-label="Salutul Soarelui, 10 minute (YouTube)">
+        <rect x="222" y="377" width="110" height="61" rx="8"/>
+        <text x="277.5" y="401.5"><tspan class="u">Salutul</tspan></text>
+        <text x="277" y="428.5"><tspan class="u">Soarelui</tspan></text>
+      </a>
+
+      <!-- 15 min -->
+      <g class="time"><text x="317" y="519">15</text><text class="unit" x="317.5" y="531">min</text></g>
+      <text class="kind" x="225" y="516">ENERGIZARE</text>
+      <a href="https://youtu.be/AJQW95xDx_0" target="_blank" rel="noopener" aria-label="Energizare: Exerciții de Mobilitate, 15 minute (YouTube)">
+        <rect x="159" y="520" width="131" height="61" rx="8"/>
+        <text x="225" y="543.5"><tspan class="u">Ex. de</tspan></text>
+        <text x="225" y="570.5"><tspan class="u">Mobilitate</tspan></text>
+      </a>
+      <text class="kind" x="389" y="552.5">RELAXARE</text>
+      <a href="https://youtu.be/c4RfOCxWrwI" target="_blank" rel="noopener" aria-label="Relaxare: Yoga Nidra, 15 minute (YouTube)">
+        <rect x="319" y="558" width="140" height="36" rx="8"/>
+        <text x="389" y="583"><tspan class="u">Yoga Nidra</tspan></text>
+      </a>
+
+      <!-- 30 min -->
+      <g class="time"><text x="117.5" y="630">30</text><text class="unit" x="117.5" y="641.5">min</text></g>
+      <text class="kind" x="201" y="651.5">ENERGIZARE</text>
+      <a href="https://youtube.com/playlist?list=PLP1c0fbJpcAc&amp;si=jUYqg8o75oiqGjZN" target="_blank" rel="noopener" aria-label="Energizare: Exerciții de Mobilitate și Salutul Soarelui, 30 de minute (YouTube)">
+        <rect x="103" y="657" width="193" height="61" rx="8"/>
+        <text x="202" y="681"><tspan class="u">Ex. Mobilitate</tspan> <tspan class="plus">+</tspan></text>
+        <text x="202" y="708"><tspan class="u">Salutul Soarelui</tspan></text>
+      </a>
+      <text class="kind" x="394.5" y="637">RELAXARE</text>
+      <a href="https://youtube.com/playlist?list=PLWglYkY_G1Qc&amp;si=6jy7fM5FF2keLhmN" target="_blank" rel="noopener" aria-label="Relaxare: Exerciții de Mobilitate și Yoga Nidra, 30 de minute (YouTube)">
+        <rect x="312" y="644" width="184" height="61" rx="8"/>
+        <text x="404" y="668"><tspan class="u">Ex. Mobilitate</tspan> <tspan class="plus">+</tspan></text>
+        <text x="403" y="695"><tspan class="u">Yoga Nidra</tspan></text>
+      </a>
+
+      <!-- 1+ ora -->
+      <g class="time"><text x="384" y="783">1+</text><text class="unit" x="384" y="794.5">oră</text></g>
+      <a href="https://youtu.be/KjD5nLyQsh4" target="_blank" rel="noopener" aria-label="Slow Hatha Yoga, peste o oră (YouTube)">
+        <rect x="117" y="760" width="215" height="38" rx="8"/>
+        <text x="224" y="785.5"><tspan class="u">Slow Hatha Yoga</tspan></text>
+      </a>
+    </svg>
+
+    <p class="closing">Sunt <strong>blând(ă) cu mine</strong> de Sărbători
+      <svg viewBox="502 842 25 25" aria-hidden="true"><path d="M502.7 849.2C502.7 851.5 503.3 853.5 504.3 855.5C506.6 860.0 510.4 863.2 514.4 866.1C514.7 866.3 514.8 866.3 515.0 866.0C515.8 864.2 517.2 863.0 518.6 861.7C520.3 860.1 522.1 858.6 523.4 856.7C524.9 854.5 526.1 852.3 526.0 849.6C526.0 847.3 524.3 845.6 522.1 845.5C520.4 845.4 518.9 846.1 517.7 847.1C516.4 848.2 515.4 849.6 515.0 851.2C514.8 851.6 514.7 852.1 514.1 852.0C513.6 851.9 513.5 851.5 513.4 851.0C513.4 850.7 513.4 850.5 513.4 850.2C513.3 848.5 512.9 846.9 511.8 845.6C510.1 843.2 507.1 842.7 504.9 844.4C503.2 845.7 502.8 847.5 502.7 849.2"/></svg></p>
+  </div>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <img class="f-logo" src="assets/logo-white.png" alt="">
+  <div class="f-script">Bine ai venit acasă… în paradisul din tine ♡</div>
+  <small>© 2026 Yoga Shala Shangri La · Timișoara · toate corpurile, toate respirațiile sunt binevenite</small>
+</footer>
+
+<script>
+/* phone menu: open / close */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+const setMenu = open => {
+  navLinks.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', open);
+};
+navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+</script>
+</body>
+</html>
